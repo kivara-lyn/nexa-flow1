@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexa Flow — Websites & AI Chatbots for Growing Businesses</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #00c8c8;
+  --teal-dark: #009999;
+  --teal-glow: rgba(0,200,200,0.18);
+  --teal-glow2: rgba(0,200,200,0.07);
+  --cyan: #00e5ff;
+  --dark: #050e12;
+  --dark2: #081418;
+  --dark3: #0c1e24;
+  --card: #0d2028;
+  --card2: #102530;
+  --border: rgba(0,200,200,0.18);
+  --text: #e8f8f8;
+  --muted: rgba(232,248,248,0.45);
+  --white: #ffffff;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* GRID BACKGROUND */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,200,200,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,200,200,0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* GLOW ORB */
+.glow-orb {
+  position: fixed;
+  width: 700px; height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,200,200,0.12) 0%, transparent 70%);
+  pointer-events: none;
+  top: -200px; left: -200px;
+  animation: orbFloat 14s ease-in-out infinite;
+  z-index: 0;
+}
+
+.glow-orb2 {
+  position: fixed;
+  width: 500px; height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%);
+  pointer-events: none;
+  bottom: -100px; right: -100px;
+  animation: orbFloat 18s 3s ease-in-out infinite reverse;
+  z-index: 0;
+}
+
+@keyframes orbFloat {
+  0%,100% { transform: translate(0,0); }
+  50% { transform: translate(80px, 60px); }
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 5%;
+  background: rgba(5,14,18,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+
+/* LOGO */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 42px;
+  height: 42px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.logo-icon svg {
+  width: 42px;
+  height: 42px;
+  filter: drop-shadow(0 0 8px rgba(0,200,200,0.6));
+}
+
+.logo-text {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  line-height: 1;
+}
+
+.logo-text span { color: var(--teal); }
+
+.logo-sub {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.25em;
+  color: var(--teal);
+  text-transform: uppercase;
+  margin-top: 2px;
+  opacity: 0.8;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 0.82rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--teal); }
+
+.nav-cta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--teal) !important;
+  border: 1px solid var(--teal);
+  padding: 0.55rem 1.2rem;
+  transition: background 0.2s, color 0.2s, box-shadow 0.2s !important;
+}
+.nav-cta:hover {
+  background: var(--teal) !important;
+  color: var(--dark) !important;
+  box-shadow: 0 0 20px rgba(0,200,200,0.4) !important;
+}
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 5% 5rem;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-inner { max-width: 860px; }
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal);
+  border: 1px solid var(--border);
+  background: var(--teal-glow2);
+  padding: 0.4rem 1rem;
+  margin-bottom: 2.5rem;
+  animation: fadeUp 0.6s ease both;
+}
+
+.dot {
+  width: 7px; height: 7px;
+  background: var(--teal);
+  border-radius: 50%;
+  animation: blink 1.5s ease-in-out infinite;
+  box-shadow: 0 0 8px var(--teal);
+}
+
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+.hero h1 {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: clamp(2.8rem, 6.5vw, 6rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  animation: fadeUp 0.7s 0.1s ease both;
+}
+
+.hero h1 .line2 {
+  color: var(--teal);
+  display: block;
+  text-shadow: 0 0 40px rgba(0,200,200,0.4);
+}
+
+.hero-sub {
+  margin: 1.8rem auto 0;
+  max-width: 560px;
+  font-size: 1.05rem;
+  color: var(--muted);
+  line-height: 1.75;
+  animation: fadeUp 0.7s 0.2s ease both;
+}
+
+.hero-actions {
+  margin-top: 2.8rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  animation: fadeUp 0.7s 0.3s ease both;
+}
+
+.btn-teal {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--teal);
+  color: var(--dark);
+  border: none;
+  padding: 1rem 2.2rem;
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 700;
+  transition: box-shadow 0.2s, transform 0.15s;
+  display: inline-block;
+}
+.btn-teal:hover {
+  box-shadow: 0 0 30px rgba(0,200,200,0.5);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: transparent;
+  color: var(--teal);
+  border: 1px solid var(--teal);
+  padding: 1rem 2.2rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+  display: inline-block;
+}
+.btn-outline:hover { background: var(--teal-glow); }
+
+/* TRUST BAR */
+.trust-bar {
+  background: var(--dark2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 5%;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.trust-scroll {
+  display: flex;
+  gap: 3rem;
+  animation: scroll 22s linear infinite;
+  white-space: nowrap;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+
+.trust-item .ti { color: var(--teal); font-size: 1rem; }
+
+@keyframes scroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* SECTIONS */
+section { padding: 6rem 5%; position: relative; z-index: 1; }
+
+.section-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.8rem;
+}
+
+h2 {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* PACKAGES */
+.packages { background: var(--dark2); border-top: 1px solid var(--border); }
+
+.packages-header { text-align: center; margin-bottom: 4rem; }
+.packages-header p { margin-top: 1rem; color: var(--muted); max-width: 480px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+
+.pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.pkg-card {
+  background: var(--card);
+  padding: 2.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.25s;
+}
+
+.pkg-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: transparent;
+  transition: background 0.3s;
+}
+
+.pkg-card:hover { background: var(--card2); }
+.pkg-card:hover::before { background: var(--teal); box-shadow: 0 0 20px rgba(0,200,200,0.5); }
+
+.pkg-card.featured {
+  background: linear-gradient(160deg, #0d2d38 0%, var(--card) 100%);
+}
+.pkg-card.featured::before { background: var(--teal); box-shadow: 0 0 20px rgba(0,200,200,0.4); }
+
+.featured-badge {
+  position: absolute;
+  top: 1.2rem; right: 1.2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--dark);
+  background: var(--teal);
+  padding: 0.2rem 0.5rem;
+}
+
+.pkg-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.8rem;
+}
+
+.pkg-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.pkg-price {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--teal);
+  text-shadow: 0 0 20px rgba(0,200,200,0.3);
+  line-height: 1;
+}
+
+.pkg-price sub {
+  font-size: 0.85rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.pkg-delivery {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-top: 0.4rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.2rem;
+}
+
+.pkg-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.pkg-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.pkg-features li::before {
+  content: '◆';
+  color: var(--teal);
+  font-size: 0.5rem;
+  margin-top: 0.3rem;
+  flex-shrink: 0;
+}
+
+.pkg-cta {
+  margin-top: 2rem;
+  display: block;
+  text-align: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  color: var(--teal);
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.pkg-cta:hover, .pkg-card.featured .pkg-cta {
+  background: var(--teal);
+  color: var(--dark);
+  border-color: var(--teal);
+  box-shadow: 0 0 20px rgba(0,200,200,0.3);
+  font-weight: 700;
+}
+
+/* HOW IT WORKS */
+.how { border-top: 1px solid var(--border); }
+
+.how-header { max-width: 500px; margin-bottom: 4rem; }
+.how-header p { margin-top: 1rem; color: var(--muted); line-height: 1.7; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  border: 1px solid var(--border);
+  max-width: 1100px;
+}
+
+.step {
+  padding: 2.5rem 1.8rem;
+  border-right: 1px solid var(--border);
+  position: relative;
+  transition: background 0.25s;
+}
+.step:last-child { border-right: none; }
+.step:hover { background: var(--teal-glow2); }
+
+.step-num {
+  font-family: 'Orbitron', monospace;
+  font-size: 3.5rem;
+  font-weight: 900;
+  color: rgba(0,200,200,0.08);
+  line-height: 1;
+  position: absolute;
+  top: 1rem; right: 1.2rem;
+}
+
+.step-icon {
+  font-size: 1.8rem;
+  margin-bottom: 1.2rem;
+}
+
+.step-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.8rem;
+  color: var(--teal);
+}
+
+.step-desc {
+  font-size: 0.83rem;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+/* CONTACT */
+.contact { background: var(--dark2); border-top: 1px solid var(--border); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+  max-width: 1000px;
+}
+
+.contact-left h2 { margin-bottom: 1rem; }
+.contact-left p { color: var(--muted); line-height: 1.7; font-size: 0.95rem; }
+
+.contact-links {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  color: var(--text);
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--border);
+  background: var(--card);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.contact-link:hover {
+  border-color: var(--teal);
+  box-shadow: 0 0 15px rgba(0,200,200,0.15);
+}
+
+.contact-link .cl-icon {
+  width: 42px; height: 42px;
+  background: var(--teal-glow);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.cl-info { flex: 1; }
+.cl-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 0.2rem;
+}
+.cl-value { font-size: 0.9rem; color: var(--text); }
+
+/* WAITLIST */
+.waitlist { border-top: 1px solid var(--border); }
+
+.waitlist-inner {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.waitlist-inner h2 { margin-bottom: 0.8rem; }
+.waitlist-sub { color: var(--muted); line-height: 1.7; margin-bottom: 3rem; }
+
+.wl-form {
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 2.5rem;
+}
+
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+.form-group:last-child { margin-bottom: 0; }
+
+.form-group label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+.form-group input,
+.form-group select {
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.85rem 1rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  -webkit-appearance: none;
+  width: 100%;
+}
+
+.form-group input::placeholder { color: rgba(232,248,248,0.2); }
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 10px rgba(0,200,200,0.15);
+}
+
+.form-group select option { background: #0a1e25; }
+
+.btn-submit {
+  width: 100%;
+  margin-top: 1.2rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--teal);
+  color: var(--dark);
+  border: none;
+  padding: 1.1rem;
+  cursor: pointer;
+  font-weight: 700;
+  transition: box-shadow 0.2s, transform 0.15s;
+}
+.btn-submit:hover {
+  box-shadow: 0 0 30px rgba(0,200,200,0.5);
+  transform: translateY(-2px);
+}
+
+.wl-perks {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.perk {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.perk .pi { color: var(--teal); }
+
+.success-box {
+  display: none;
+  background: rgba(0,200,200,0.07);
+  border: 1px solid var(--teal);
+  padding: 2rem;
+  text-align: center;
+  margin-top: 1rem;
+}
+.success-box.show { display: block; animation: fadeUp 0.4s ease; }
+.success-box h3 {
+  font-family: 'Orbitron', sans-serif;
+  color: var(--teal);
+  margin-bottom: 0.5rem;
+  font-size: 1.1rem;
+}
+.success-box p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; }
+
+/* FOOTER */
+footer {
+  background: var(--dark2);
+  border-top: 1px solid var(--border);
+  padding: 2.5rem 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+footer p {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--teal); }
+
+/* ======== AI CHATBOT ======== */
+#chat-widget {
+  position: fixed;
+  bottom: 1.8rem;
+  right: 1.8rem;
+  z-index: 9000;
+  font-family: 'Outfit', sans-serif;
+}
+
+#chat-toggle {
+  width: 60px; height: 60px;
+  background: var(--teal);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 0 30px rgba(0,200,200,0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+#chat-toggle:hover { transform: scale(1.1); box-shadow: 0 0 40px rgba(0,200,200,0.7); }
+
+.chat-ping {
+  position: absolute;
+  top: 2px; right: 2px;
+  width: 14px; height: 14px;
+  background: #ff4d1c;
+  border-radius: 50%;
+  border: 2px solid var(--dark);
+  animation: blink 1.5s infinite;
+}
+
+#chat-box {
+  display: none;
+  position: absolute;
+  bottom: 75px;
+  right: 0;
+  width: 340px;
+  max-height: 500px;
+  background: var(--dark2);
+  border: 1px solid var(--border);
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6), 0 0 30px rgba(0,200,200,0.1);
+  animation: chatIn 0.3s ease;
+}
+#chat-box.open { display: flex; }
+
+@keyframes chatIn {
+  from { opacity:0; transform: translateY(12px) scale(0.97); }
+  to { opacity:1; transform: translateY(0) scale(1); }
+}
+
+.chat-header {
+  background: linear-gradient(135deg, #0a2e38 0%, var(--dark2) 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.chat-avatar {
+  width: 38px; height: 38px;
+  background: var(--teal);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 15px rgba(0,200,200,0.4);
+}
+
+.chat-info { flex: 1; }
+.chat-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+}
+.chat-status {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.55rem;
+  color: var(--teal);
+  letter-spacing: 0.1em;
+}
+.chat-status::before { content: '● '; }
+
+.chat-close {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 0.2rem;
+}
+.chat-close:hover { color: var(--text); }
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-height: 320px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.msg {
+  max-width: 85%;
+  padding: 0.7rem 1rem;
+  font-size: 0.83rem;
+  line-height: 1.55;
+  animation: fadeUp 0.25s ease;
+}
+
+.msg.bot {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  align-self: flex-start;
+  border-bottom-left-radius: 0;
+}
+
+.msg.user {
+  background: var(--teal);
+  color: var(--dark);
+  font-weight: 500;
+  align-self: flex-end;
+  border-bottom-right-radius: 0;
+}
+
+.msg.typing { opacity: 0.6; }
+
+.quick-replies {
+  padding: 0.5rem 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  border-top: 1px solid var(--border);
+}
+
+.qr-btn {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--teal);
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  white-space: nowrap;
+}
+.qr-btn:hover { background: var(--teal-glow); border-color: var(--teal); }
+
+.chat-input-wrap {
+  display: flex;
+  border-top: 1px solid var(--border);
+}
+
+#chat-input {
+  flex: 1;
+  background: var(--dark);
+  border: none;
+  color: var(--text);
+  padding: 0.9rem 1rem;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.85rem;
+  outline: none;
+}
+#chat-input::placeholder { color: rgba(232,248,248,0.2); }
+
+#chat-send {
+  background: var(--teal);
+  border: none;
+  color: var(--dark);
+  padding: 0 1.1rem;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+#chat-send:hover { background: var(--cyan); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  nav { padding: 0.9rem 1.2rem; }
+  .nav-links { display: none; }
+  section { padding: 4rem 5%; }
+  .pkg-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .step { border-right: none; border-bottom: 1px solid var(--border); }
+  .step:nth-child(odd) { border-right: 1px solid var(--border); }
+  .step:nth-last-child(-n+2) { border-bottom: none; }
+  .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+  .form-row { grid-template-columns: 1fr; }
+  footer { flex-direction: column; text-align: center; }
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 2.4rem; }
+  #chat-box { width: 300px; }
+  .steps { grid-template-columns: 1fr; }
+  .step { border-right: none !important; }
+  .step:last-child { border-bottom: none; }
+}
+</style>
+</head>
+<body>
+
+<div class="glow-orb"></div>
+<div class="glow-orb2"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Circuit node ring -->
+        <circle cx="21" cy="21" r="19" stroke="#00c8c8" stroke-width="1" opacity="0.4"/>
+        <!-- Hexagon core -->
+        <polygon points="21,7 32,13.5 32,26.5 21,33 10,26.5 10,13.5" fill="none" stroke="#00c8c8" stroke-width="1.5"/>
+        <!-- Inner glow hex -->
+        <polygon points="21,12 28,16 28,24 21,28 14,24 14,16" fill="rgba(0,200,200,0.15)" stroke="#00e5ff" stroke-width="1"/>
+        <!-- N letter in center -->
+        <text x="15.5" y="25" font-family="Orbitron,sans-serif" font-weight="900" font-size="10" fill="#00c8c8">N</text>
+        <!-- Circuit dots -->
+        <circle cx="21" cy="3" r="2" fill="#00c8c8"/>
+        <circle cx="21" cy="39" r="2" fill="#00c8c8"/>
+        <circle cx="3" cy="21" r="2" fill="#00c8c8" opacity="0.6"/>
+        <circle cx="39" cy="21" r="2" fill="#00c8c8" opacity="0.6"/>
+        <!-- Circuit lines -->
+        <line x1="21" y1="5" x2="21" y2="7" stroke="#00c8c8" stroke-width="1"/>
+        <line x1="21" y1="35" x2="21" y2="37" stroke="#00c8c8" stroke-width="1"/>
+        <line x1="5" y1="21" x2="10" y2="21" stroke="#00c8c8" stroke-width="1" opacity="0.6"/>
+        <line x1="32" y1="21" x2="37" y2="21" stroke="#00c8c8" stroke-width="1" opacity="0.6"/>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-text">Nexa <span>Flow</span></div>
+      <div class="logo-sub">Digital Solutions</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#how">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#waitlist" class="nav-cta">Join Waitlist</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><div class="dot"></div> Now Launching · Nairobi, Kenya</div>
+    <h1>
+      Websites &amp; Chatbots
+      <span class="line2">Built for Africa.</span>
+    </h1>
+    <p class="hero-sub">Nexa Flow builds fast, modern websites and intelligent AI chatbots for Kenyan businesses. Delivered in days. Priced for real businesses.</p>
+    <div class="hero-actions">
+      <a href="#waitlist" class="btn-teal">🚀 Get Early Access</a>
+      <a href="#packages" class="btn-outline">View Packages →</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-scroll">
+    <span class="trust-item"><span class="ti">⚡</span> 24–48 Hr Delivery</span>
+    <span class="trust-item"><span class="ti">🤖</span> AI-Powered Chatbots</span>
+    <span class="trust-item"><span class="ti">📱</span> Mobile-First Design</span>
+    <span class="trust-item"><span class="ti">💬</span> WhatsApp Integration</span>
+    <span class="trust-item"><span class="ti">🔍</span> SEO-Friendly Setup</span>
+    <span class="trust-item"><span class="ti">📊</span> Monthly Analytics</span>
+    <span class="trust-item"><span class="ti">🛡️</span> 2 Rounds of Revisions</span>
+    <!-- Repeat for seamless loop -->
+    <span class="trust-item"><span class="ti">⚡</span> 24–48 Hr Delivery</span>
+    <span class="trust-item"><span class="ti">🤖</span> AI-Powered Chatbots</span>
+    <span class="trust-item"><span class="ti">📱</span> Mobile-First Design</span>
+    <span class="trust-item"><span class="ti">💬</span> WhatsApp Integration</span>
+    <span class="trust-item"><span class="ti">🔍</span> SEO-Friendly Setup</span>
+    <span class="trust-item"><span class="ti">📊</span> Monthly Analytics</span>
+    <span class="trust-item"><span class="ti">🛡️</span> 2 Rounds of Revisions</span>
+  </div>
+</div>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <div class="packages-header">
+    <div class="section-tag">// Pricing Packages</div>
+    <h2>Simple. Transparent. Affordable.</h2>
+    <p>No hidden charges. No agency markup. Choose the package that fits your business and budget.</p>
+  </div>
+
+  <div class="pkg-grid">
+
+    <!-- STARTER -->
+    <div class="pkg-card">
+      <div class="pkg-name">Starter</div>
+      <div class="pkg-title">Landing Page</div>
+      <div class="pkg-price">KSh 5,000 <sub>– 7,000</sub></div>
+      <div class="pkg-delivery">⚡ Delivery: 24–48 Hours</div>
+      <ul class="pkg-features">
+        <li>1 Page Landing Page or Simple 3-Page Website</li>
+        <li>Mobile-Friendly & Modern Design</li>
+        <li>Basic Contact Form</li>
+        <li>WhatsApp Button Integration</li>
+        <li>Fast Loading & Optimised</li>
+        <li>2 Rounds of Revisions</li>
+      </ul>
+      <a href="#waitlist" class="pkg-cta">Get Started →</a>
+    </div>
+
+    <!-- STANDARD -->
+    <div class="pkg-card featured">
+      <div class="featured-badge">Popular</div>
+      <div class="pkg-name">Standard</div>
+      <div class="pkg-title">Website + Chatbot</div>
+      <div class="pkg-price">KSh 10,000 <sub>– 15,000</sub></div>
+      <div class="pkg-delivery">⚡ Delivery: 2–3 Days</div>
+      <ul class="pkg-features">
+        <li>3–5 Page Website (Home, About, Services, Contact + more)</li>
+        <li>Basic AI Chatbot — Answers FAQs & Collects Leads</li>
+        <li>SEO-Friendly Setup for Google Ranking</li>
+        <li>Mobile-First Responsive Design</li>
+        <li>WhatsApp & Contact Integration</li>
+        <li>2 Rounds of Revisions</li>
+      </ul>
+      <a href="#waitlist" class="pkg-cta">Get Started →</a>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="pkg-card">
+      <div class="pkg-name">Premium</div>
+      <div class="pkg-title">Website + Advanced Chatbot</div>
+      <div class="pkg-price">KSh 20,000 <sub>– 25,000</sub></div>
+      <div class="pkg-delivery">⚡ Delivery: 3–5 Days</div>
+      <ul class="pkg-features">
+        <li>5–8 Page Professional Website</li>
+        <li>Advanced Chatbot on Website AND WhatsApp</li>
+        <li>Short Promo Video Integration</li>
+        <li>Monthly Basic Analytics Report</li>
+        <li>Maintenance & Support Included</li>
+        <li>Full SEO Setup + Social Links</li>
+        <li>Priority Support via WhatsApp</li>
+      </ul>
+      <a href="#waitlist" class="pkg-cta">Get Started →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-header">
+    <div class="section-tag">// The Process</div>
+    <h2>Live in Days, Not Months.</h2>
+    <p>Our streamlined process means you spend less time waiting and more time growing your business.</p>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-icon">📋</div>
+      <div class="step-title">Brief Us</div>
+      <p class="step-desc">Fill a quick form or message us on WhatsApp telling us your business, goals, and what you need. Takes 10 minutes max.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-icon">🎨</div>
+      <div class="step-title">We Design</div>
+      <p class="step-desc">We build your site and/or chatbot, then share a preview for your review before anything goes live.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-icon">✏️</div>
+      <div class="step-title">You Review</div>
+      <p class="step-desc">Request changes — up to 2 revision rounds are included. We don't stop until you're happy.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-icon">🚀</div>
+      <div class="step-title">We Launch</div>
+      <p class="step-desc">Your website or chatbot goes live. We handle hosting setup, domain linking, and full handover.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-grid">
+    <div class="contact-left">
+      <div class="section-tag">// Get In Touch</div>
+      <h2>Let's Talk Business.</h2>
+      <p>Ready to get started or have questions? Reach out directly via WhatsApp, email, or just click below. We respond fast — usually within the hour.</p>
+
+      <div class="contact-links">
+        <a href="https://wa.me/254742127033" target="_blank" class="contact-link">
+          <div class="cl-icon">💬</div>
+          <div class="cl-info">
+            <div class="cl-label">WhatsApp Us</div>
+            <div class="cl-value">+254 742 127 033</div>
+          </div>
+          <span style="color:var(--teal)">→</span>
+        </a>
+
+        <a href="mailto:nexaflow@gmail.com" class="contact-link">
+          <div class="cl-icon">📧</div>
+          <div class="cl-info">
+            <div class="cl-label">Email Us</div>
+            <div class="cl-value">nexaflow@gmail.com</div>
+          </div>
+          <span style="color:var(--teal)">→</span>
+        </a>
+
+        <a href="tel:+254742127033" class="contact-link">
+          <div class="cl-icon">📞</div>
+          <div class="cl-info">
+            <div class="cl-label">Call Us</div>
+            <div class="cl-value">0742 127 033</div>
+          </div>
+          <span style="color:var(--teal)">→</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- WAITLIST FORM -->
+    <div id="waitlist">
+      <div class="section-tag">// Waitlist — Get 20% Off</div>
+      <h2 style="margin-bottom:0.5rem">Join Early.<br>Save Big.</h2>
+      <p class="waitlist-sub" style="font-size:0.88rem; color:var(--muted); margin-bottom:1.5rem; line-height:1.7;">Join the waitlist and get <strong style="color:var(--teal)">20% off</strong> your first project + a free 30-min strategy call when we launch.</p>
+
+      <form class="wl-form" id="waitlistForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="Jane" required>
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Wanjiku" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="jane@yourbusiness.com" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone / WhatsApp</label>
+          <input type="tel" id="phone" placeholder="+254 700 000 000">
+        </div>
+        <div class="form-group">
+          <label for="service">I'm Interested In</label>
+          <select id="service">
+            <option value="">Select a package…</option>
+            <option>Starter — Landing Page (KSh 5k–7k)</option>
+            <option>Standard — Website + Chatbot (KSh 10k–15k)</option>
+            <option>Premium — Website + Advanced Chatbot (KSh 20k–25k)</option>
+            <option>Not Sure Yet — Help Me Decide</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">🚀 Reserve My Spot &amp; Get 20% Off</button>
+      </form>
+
+      <div class="success-box" id="successBox">
+        <h3>🎉 You're On The List!</h3>
+        <p>We'll reach out within 24 hours via WhatsApp or email. Your 20% early-bird discount is reserved. Welcome to Nexa Flow!</p>
+      </div>
+
+      <div class="wl-perks">
+        <div class="perk"><span class="pi">✓</span> 20% Launch Discount</div>
+        <div class="perk"><span class="pi">✓</span> Priority Scheduling</div>
+        <div class="perk"><span class="pi">✓</span> Free Strategy Call</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo" style="text-decoration:none">
+    <div class="logo-icon" style="width:32px;height:32px">
+      <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg" width="32" height="32">
+        <polygon points="21,7 32,13.5 32,26.5 21,33 10,26.5 10,13.5" fill="none" stroke="#00c8c8" stroke-width="1.5"/>
+        <text x="15.5" y="25" font-family="Orbitron,sans-serif" font-weight="900" font-size="10" fill="#00c8c8">N</text>
+      </svg>
+    </div>
+    <div>
+      <div class="logo-text" style="font-size:1rem">Nexa <span>Flow</span></div>
+    </div>
+  </a>
+  <p>© 2026 Nexa Flow Digital Solutions. Nairobi, Kenya.</p>
+  <div class="footer-links">
+    <a href="mailto:nexaflow@gmail.com">nexaflow@gmail.com</a>
+    <a href="https://wa.me/254742127033">WhatsApp</a>
+    <a href="#waitlist">Join Waitlist</a>
+  </div>
+</footer>
+
+<!-- ====== AI CHATBOT WIDGET ====== -->
+<div id="chat-widget">
+  <div id="chat-box">
+    <div class="chat-header">
+      <div class="chat-avatar">🤖</div>
+      <div class="chat-info">
+        <div class="chat-name">Nexa AI Assistant</div>
+        <div class="chat-status">Online — Usually replies instantly</div>
+      </div>
+      <button class="chat-close" onclick="toggleChat()">✕</button>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <!-- Messages injected by JS -->
+    </div>
+
+    <div class="quick-replies" id="quickReplies">
+      <button class="qr-btn" onclick="sendQuick('What are your prices?')">💰 Pricing</button>
+      <button class="qr-btn" onclick="sendQuick('How fast do you deliver?')">⚡ Delivery</button>
+      <button class="qr-btn" onclick="sendQuick('What is a chatbot?')">🤖 Chatbots</button>
+      <button class="qr-btn" onclick="sendQuick('I want to get started')">🚀 Get Started</button>
+    </div>
+
+    <div class="chat-input-wrap">
+      <input type="text" id="chat-input" placeholder="Ask me anything…" onkeydown="if(event.key==='Enter') sendMsg()">
+      <button id="chat-send" onclick="sendMsg()">➤</button>
+    </div>
+  </div>
+
+  <button id="chat-toggle" onclick="toggleChat()" title="Chat with us">
+    <span id="chat-icon">💬</span>
+    <div class="chat-ping" id="chatPing"></div>
+  </button>
+</div>
+
+<script>
+// ===== WAITLIST FORM =====
+document.getElementById('waitlistForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = this.querySelector('.btn-submit');
+  btn.textContent = 'Saving your spot…';
+  btn.disabled = true;
+  setTimeout(() => {
+    this.style.display = 'none';
+    document.getElementById('successBox').classList.add('show');
+  }, 1200);
+});
+
+// ===== CHATBOT =====
+const WHATSAPP_NUMBER = '254742127033';
+const OWNER_NAME = 'Nexa Flow';
+
+const botResponses = {
+  greet: `Hi there! 👋 I'm Nexa AI, the virtual assistant for **Nexa Flow**. I can answer questions about our services, pricing, and delivery times. What can I help you with today?`,
+
+  price: `Here are our packages:\n\n💡 **Starter — Landing Page**\nKSh 5,000–7,000 | Delivery: 24–48 hrs\n\n⭐ **Standard — Website + Chatbot**\nKSh 10,000–15,000 | Delivery: 2–3 days\n\n🚀 **Premium — Website + Advanced Chatbot**\nKSh 20,000–25,000 | Delivery: 3–5 days\n\nWould you like details on any package?`,
+
+  delivery: `We deliver **fast**! ⚡\n\n• Starter (Landing Page): **24–48 hours**\n• Standard (Website + Chatbot): **2–3 days**\n• Premium (Website + Advanced Chatbot): **3–5 days**\n\nAll timelines start once we receive your brief and payment.`,
+
+  chatbot: `A chatbot is an AI-powered assistant that talks to your website visitors automatically — 24/7! 🤖\n\nOur chatbots can:\n• Answer customer FAQs instantly\n• Collect leads and contact details\n• Work on your website AND WhatsApp\n• Save you hours of manual replies every day\n\nWant to know which package includes a chatbot?`,
+
+  start: `Great! Getting started is easy:\n\n1️⃣ Join our **waitlist** (scroll up) and get **20% off** your first project\n2️⃣ Or message us directly on WhatsApp: **0742 127 033**\n3️⃣ Or email us: **nexaflow@gmail.com**\n\nWe'll reply within the hour! 🚀`,
+
+  whatsapp: `Our WhatsApp bots work alongside your website chatbot to respond to customers on WhatsApp automatically. This is available in the **Standard** and **Premium** packages.\n\nWant to chat with us on WhatsApp directly? Click here 👉 https://wa.me/${WHATSAPP_NUMBER}`,
+
+  seo: `SEO (Search Engine Optimisation) helps your website appear on Google when people search for your services. 🔍\n\nAll our Standard and Premium packages include basic SEO setup — including proper page titles, meta descriptions, and fast loading speeds.`,
+
+  revisions: `Yes! All packages include **2 rounds of revisions** — meaning you can request changes twice before we finalise your site. We don't stop until you're happy! ✅`,
+
+  contact: `You can reach us here:\n\n📱 **WhatsApp:** 0742 127 033\n📧 **Email:** nexaflow@gmail.com\n\nWe typically respond within 1 hour during business hours. Want to open WhatsApp now?`,
+
+  premium: `Our **Premium Package (KSh 20,000–25,000)** includes:\n\n✅ 5–8 page professional website\n✅ Advanced chatbot on website AND WhatsApp\n✅ Short promo video integration\n✅ Monthly analytics report\n✅ Maintenance & support\n✅ Full SEO setup\n\nDelivery in just 3–5 days! Interested?`,
+
+  fallback: null // triggers human handover
+};
+
+function matchResponse(msg) {
+  const m = msg.toLowerCase();
+  if (/hi|hello|hey|good|morning|afternoon|evening|start/.test(m) && m.length < 20) return 'greet';
+  if (/price|cost|how much|ksh|package|afford|cheap|expensive|rate/.test(m)) return 'price';
+  if (/deliver|fast|how long|time|hours|days|quick|when/.test(m)) return 'delivery';
+  if (/chatbot|bot|ai|automat|whatsapp bot/.test(m)) return 'chatbot';
+  if (/start|get started|order|buy|purchase|sign up|begin/.test(m)) return 'start';
+  if (/whatsapp|wa|contact|reach|talk|speak|call|phone|number/.test(m)) return 'contact';
+  if (/seo|google|search|rank|traffic/.test(m)) return 'seo';
+  if (/revis|change|edit|update|modif/.test(m)) return 'revisions';
+  if (/premium|advanced|top|best/.test(m)) return 'premium';
+  return null;
+}
+
+let chatOpen = false;
+let greeted = false;
+
+function toggleChat() {
+  chatOpen = !chatOpen;
+  const box = document.getElementById('chat-box');
+  const icon = document.getElementById('chat-icon');
+  const ping = document.getElementById('chatPing');
+  if (chatOpen) {
+    box.classList.add('open');
+    icon.textContent = '✕';
+    ping.style.display = 'none';
+    if (!greeted) {
+      greeted = true;
+      setTimeout(() => addBotMsg(botResponses.greet), 400);
+    }
+  } else {
+    box.classList.remove('open');
+    icon.textContent = '💬';
+  }
+}
+
+function addBotMsg(text) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg bot';
+  // Render basic markdown-ish
+  div.innerHTML = text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\n/g, '<br>');
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addUserMsg(text) {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg user';
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addTyping() {
+  const msgs = document.getElementById('chatMessages');
+  const div = document.createElement('div');
+  div.className = 'msg bot typing';
+  div.id = 'typing-indicator';
+  div.textContent = '…typing';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() {
+  const t = document.getElementById('typing-indicator');
+  if (t) t.remove();
+}
+
+function handoverMsg() {
+  return `That's a great question — it's a bit outside my area! 🙏\n\nLet me connect you with our team directly:\n\n💬 **WhatsApp:** <a href="https://wa.me/${WHATSAPP_NUMBER}" target="_blank" style="color:var(--teal)">Chat with us now</a>\n📧 **Email:** <a href="mailto:nexaflow@gmail.com" style="color:var(--teal)">nexaflow@gmail.com</a>\n\nWe typically reply within the hour!`;
+}
+
+function sendMsg() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  addUserMsg(text);
+  // Hide quick replies after first message
+  document.getElementById('quickReplies').style.display = 'none';
+
+  addTyping();
+  setTimeout(() => {
+    removeTyping();
+    const key = matchResponse(text);
+    if (key && botResponses[key]) {
+      addBotMsg(botResponses[key]);
+    } else {
+      addBotMsg(handoverMsg());
+    }
+  }, 900 + Math.random() * 600);
+}
+
+function sendQuick(text) {
+  document.getElementById('chat-input').value = text;
+  sendMsg();
+}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth' }); }
+  });
+});
+</script>
+</body>
+</html>
